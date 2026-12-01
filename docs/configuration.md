@@ -12,7 +12,7 @@ A device is a section of the configuration of dmdevfs (the same files as the one
 | `layout` | empty | the layout of the keys libinput uses (`dmdrvi_input_info_t::layout`; empty: an ordinary keyboard) |
 | `queue_size` | 64 | events a reader keeps (1..1024) |
 
-An example: `configs/examples/vkbd.ini`.
+An example: `configs/examples/vkbd.ini`. The node is named after the driver and the instance, not after the section: `/dev/dmvinput0` for `instance=0`.
 
 ## The node
 

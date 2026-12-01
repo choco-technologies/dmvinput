@@ -4,7 +4,7 @@
  a writer (the keyboard app, a test, a network keyboard)          readers (inputd -> libinput -> dmview -> the focused application)
         │ write(dmdrvi_key_events_t)                                       ▲ WAIT_EVENT / KEY_READ
         ▼                                                                  │
-   /dev/vkbd0  ── dmvinput (DIF of dmdrvi) ── hub: a queue for every reader ┘
+   /dev/dmvinput0  ── dmvinput (DIF of dmdrvi) ── hub: a queue for every reader ┘
 ```
 
 dmvinput is two layers:
@@ -13,7 +13,7 @@ dmvinput is two layers:
   wakes the ones that wait; a reader that falls behind loses its **oldest** events and is told (the first event it takes is
   `DMDRVI_KEY_ACTION_OVERFLOW`, as with a chip driver). Plain code with a lock - it is what the host tests run.
 - **The node** (`dmvinput.c`): the driver of `dmdrvi` (DIF `dmvinput`, type `DMDRVI_INPUT_TYPE_KEYBOARD`). A device is a section of the
-  configuration of dmdevfs; its node is `/dev/<section>`.
+  configuration of dmdevfs; its node is `/dev/dmvinput<instance>`.
 
 ## Who is a reader
 
