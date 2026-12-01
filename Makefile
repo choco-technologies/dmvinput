@@ -3,7 +3,6 @@
 # 	This is an example of a simple library module.
 #
 # #############################################################################
-DMOD_DIR=/data/claude/work/pr/dmod
 
 # -----------------------------------------------------------------------------
 #  Paths initialization
